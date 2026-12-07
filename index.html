@@ -390,6 +390,29 @@ details.sol>div{border-left:3px solid var(--depth);padding-left:14px;margin-top:
 .gp-intro{font-size:1.02rem;color:var(--ink-2);font-style:italic;max-width:68ch}
 .gp-sum .btn{background:none;color:var(--surface);border-color:var(--surface)}
 figure>svg{max-width:min(100%,640px)}
+.quiz-card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
+.quiz-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.quiz-q{font-family:var(--f-display);font-weight:600;font-size:1.45rem;line-height:1.2}
+.quiz-big{display:grid;place-items:center}
+.quiz-big svg{width:160px;height:160px}
+.quiz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.quiz-opts button{text-align:left;background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:11px 13px;cursor:pointer;line-height:1.35;font-weight:500}
+.quiz-opts button:hover:not(:disabled){border-color:var(--ink-2)}
+.quiz-icons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:560px){.quiz-icons{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.quiz-icons button{background:var(--paper);border:2px solid var(--rule);border-radius:var(--r);padding:10px;cursor:pointer;display:grid;place-items:center}
+.quiz-icons button svg{width:100%;max-width:110px;height:auto}
+.quiz-icons button:hover:not(:disabled){border-color:var(--ink-2)}
+.quiz-opts button.right,.quiz-icons button.right{background:var(--good-tint);border-color:var(--good)}
+.quiz-opts button.wrong,.quiz-icons button.wrong{background:var(--bad-tint);border-color:var(--bad)}
+.quiz-opts button:disabled,.quiz-icons button:disabled{cursor:default}
+.quiz-expl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;background:var(--shoal);border-radius:var(--r);padding:14px;align-items:start}
+.quiz-expl svg{width:76px;height:76px}
+.quiz-expl ul{margin:4px 0 0;padding-left:1.1em;display:flex;flex-direction:column;gap:3px;font-size:.95rem}
+.quiz-expl h3{font-size:1.2rem}
+.quiz-verdict{font-weight:600}
+.quiz-verdict.ok{color:var(--good)}.quiz-verdict.no{color:var(--bad)}
+.quiz-score{font-family:var(--f-display);font-weight:700;font-size:2.4rem;line-height:1}
 </style>
 </head>
 <body>
@@ -402,6 +425,7 @@ figure>svg{max-width:min(100%,640px)}
     <a href="#start" data-nav="start">Ruteplan</a>
     <a href="#generalprove" data-nav="generalprove">Generalprøve</a>
     <a href="#puggkort" data-nav="puggkort">Pugg-kort</a>
+    <a href="#farequiz" data-nav="farequiz">Farequiz</a>
     <a href="#jukselapp" data-nav="jukselapp">Jukselapp</a>
     <button type="button" class="open-pt">Periodesystem</button>
   </nav>
@@ -3417,6 +3441,7 @@ figure>svg{max-width:min(100%,640px)}
     <div class="ghs"><svg viewBox="0 0 100 100" role="img" aria-label="Farepiktogram: Kronisk helsefare"><polygon points="50,5 95,50 50,95 5,50" class="gd"/><circle cx="50" cy="28" r="7.5" class="gk"/><path d="M29 78C29 55 38 41 50 41C62 41 71 55 71 78Z" class="gk"/><polygon points="50.0,50.0 51.6,56.1 57.1,52.9 53.9,58.4 60.0,60.0 53.9,61.6 57.1,67.1 51.6,63.9 50.0,70.0 48.4,63.9 42.9,67.1 46.1,61.6 40.0,60.0 46.1,58.4 42.9,52.9 48.4,56.1" class="gw"/></svg><div><h3>Kronisk / alvorlig helsefare</h3><p>Langsiktige skader: kreft, skade på arvestoff eller forplantning, organskader, eller dødelig hvis det svelges og kommer ned i lungene. Benzen, bensin, diesel.</p></div></div>
     <div class="ghs"><svg viewBox="0 0 100 100" role="img" aria-label="Farepiktogram: Miljøfare"><polygon points="50,5 95,50 50,95 5,50" class="gd"/><path d="M37 74V40M37 50L28 41M37 46L45 35M37 58L47 51M37 64L29 58" class="gks" stroke-width="3" stroke-linecap="round"/><ellipse cx="59" cy="68" rx="11" ry="5" class="gk"/><polygon points="69,68 78,62 78,74" class="gk"/><circle cx="53" cy="67" r="1.8" class="gw"/><rect x="24" y="75" width="54" height="2.5" class="gk"/></svg><div><h3>Miljøfare</h3><p>Giftig for liv i vann, ofte med langvarig virkning. Diesel, bensin, klorin.</p></div></div>
   </div>
+  <p><a class="btn accent" href="#farequiz">Test deg selv i farequizen</a></p>
   <aside class="note felle"><span class="note-label">Felle</span>
     <p>Ikke bland <b>utropstegnet</b> (helsefare, mildere) med <b>personen med stjerne</b> (kronisk eller alvorlig helsefare, langsiktig). Og ikke bland <b>flamme</b> (brannfarlig) med <b>flamme over sirkel</b> (oksiderende).</p>
   </aside>
@@ -3624,6 +3649,35 @@ figure>svg{max-width:min(100%,640px)}
     <label><input type="checkbox"><span>forklare fisjon og fusjon, og hvorfor <sup>90</sup>Sr og <sup>137</sup>Cs er farlige</span></label>
   </div>
   <p class="ovelse"><b>Øv videre:</b> kontrollspørsmål i kapittel 9 og 10.</p>
+</section>
+
+<!-- ======================= FAREQUIZ ======================= -->
+<section class="view" id="farequiz" hidden>
+  <header class="mod-head">
+    <p class="eyebrow">Øving · hører til WP13</p>
+    <h1>Farequiz</h1>
+    <ul class="meta"><li><b>Piktogrammer</b>GHS01–GHS09</li><li><b>Tid</b>ca. 5 min per runde</li></ul>
+  </header>
+  <p class="lede">Ni spørsmål per runde, ett for hvert farepiktogram. Etter hvert svar får du forklaringen: hva piktogrammet heter, hvilke fareklasser det dekker, og et eksempel fra livet om bord.</p>
+  <div class="ansrow">
+    <label for="quiz-mode">Spørsmålstype:</label>
+    <select id="quiz-mode">
+      <option value="blandet">Blandet</option>
+      <option value="bilde">Se bildet, velg betydningen</option>
+      <option value="stoff">Les situasjonen, velg bildet</option>
+    </select>
+    <span class="small" id="quiz-best"></span>
+  </div>
+  <div class="quiz-card" id="quiz-box" aria-live="polite">
+    <p>Quizen starter når siden er lastet.</p>
+  </div>
+  <div class="donebar"><button type="button" class="btn primary" id="quiz-next" hidden>Neste spørsmål</button></div>
+  <p class="ovelse">Vil du se alle ni samlet først? Oversikten står i <a href="#wp13">WP13 Sikkerhet og CBRN</a>.</p>
+  <template id="ghs-tpl">
+    <div data-n="1"><svg viewBox="0 0 100 100" role="img" aria-label="Farepiktogram: Eksplosjonsfarlig"><polygon points="50,5 95,50 50,95 5,50" class="gd"/><polygon points="58.0,23.0 60.4,33.4 68.9,27.0 64.1,36.5 74.7,37.0 64.9,41.2 72.7,48.5 62.5,45.4 63.8,56.0 58.0,47.0 52.2,56.0 53.5,45.4 43.3,48.5 51.1,41.2 41.3,37.0 51.9,36.5 47.1,27.0 55.6,33.4" class="gk"/><circle cx="42" cy="61" r="12" class="gk"/><path d="M47 50l5-6" class="gks" stroke-width="2.5"/><polygon points="28,38 33,36 31,42" class="gk"/><polygon points="72,62 78,60 75,67" class="gk"/><polygon points="33,74 38,72 36,78" class="gk"/></svg></div><div data-n="2"><svg viewBox="0 0 100 100" role="img" aria-label="Farepiktogram: Brannfarlig"><polygon points="50,5 95,50 50,95 5,50" class="gd"/><path d="M50 20C57 31 64 37 63 51C62 61 56 67 50 67C43 67 37 61 37 53C37 45 43 42 44 34C47 39 48 42 48 46C51 39 52 31 50 20Z" class="gk"/><rect x="33" y="71" width="34" height="4" class="gk"/></svg></div><div data-n="3"><svg viewBox="0 0 100 100" role="img" aria-label="Farepiktogram: Oksiderende"><polygon points="50,5 95,50 50,95 5,50" class="gd"/><path d="M50 20C56 28 61 33 60 43C59 49 55 52 50 52C45 52 41 49 41 44C41 38 45 36 46 30C48 34 49 36 49 39C51 34 52 28 50 20Z" class="gk"/><circle cx="50" cy="62" r="8" class="gks" stroke-width="4"/><rect x="34" y="74" width="32" height="4" class="gk"/></svg></div>
+    <div data-n="4"><svg viewBox="0 0 100 100" role="img" aria-label="Farepiktogram: Gass under trykk"><polygon points="50,5 95,50 50,95 5,50" class="gd"/><rect x="25" y="49" width="44" height="17" rx="8.5" class="gk"/><rect x="68" y="53" width="6" height="9" class="gk"/><rect x="74" y="51" width="4" height="13" class="gk"/></svg></div><div data-n="5"><svg viewBox="0 0 100 100" role="img" aria-label="Farepiktogram: Etsende"><polygon points="50,5 95,50 50,95 5,50" class="gd"/><rect x="27" y="22" width="9" height="22" rx="1.5" transform="rotate(-35 31.5 33)" class="gk"/><rect x="64" y="22" width="9" height="22" rx="1.5" transform="rotate(35 68.5 33)" class="gk"/><circle cx="40" cy="48" r="2.4" class="gk"/><circle cx="42" cy="55" r="2.4" class="gk"/><circle cx="60" cy="48" r="2.4" class="gk"/><circle cx="58" cy="55" r="2.4" class="gk"/><rect x="24" y="61" width="24" height="10" rx="3" class="gk"/><circle cx="38" cy="61" r="4" class="gw"/><rect x="54" y="63" width="24" height="8" class="gk"/><circle cx="62" cy="63" r="4" class="gw"/><rect x="22" y="74" width="56" height="3" class="gk"/></svg></div><div data-n="6"><svg viewBox="0 0 100 100" role="img" aria-label="Farepiktogram: Akutt giftig"><polygon points="50,5 95,50 50,95 5,50" class="gd"/><rect x="28" y="63" width="44" height="7" rx="3.5" transform="rotate(28 50 66.5)" class="gk"/><rect x="28" y="63" width="44" height="7" rx="3.5" transform="rotate(-28 50 66.5)" class="gk"/><circle cx="50" cy="40" r="14" class="gk"/><rect x="42" y="47" width="16" height="11" rx="2" class="gk"/><circle cx="44.5" cy="40" r="4" class="gw"/><circle cx="55.5" cy="40" r="4" class="gw"/><polygon points="50,45 47.5,50 52.5,50" class="gw"/></svg></div>
+    <div data-n="7"><svg viewBox="0 0 100 100" role="img" aria-label="Farepiktogram: Helsefare"><polygon points="50,5 95,50 50,95 5,50" class="gd"/><rect x="45.5" y="24" width="9" height="34" rx="3" class="gk"/><circle cx="50" cy="68" r="5.5" class="gk"/></svg></div><div data-n="8"><svg viewBox="0 0 100 100" role="img" aria-label="Farepiktogram: Kronisk helsefare"><polygon points="50,5 95,50 50,95 5,50" class="gd"/><circle cx="50" cy="28" r="7.5" class="gk"/><path d="M29 78C29 55 38 41 50 41C62 41 71 55 71 78Z" class="gk"/><polygon points="50.0,50.0 51.6,56.1 57.1,52.9 53.9,58.4 60.0,60.0 53.9,61.6 57.1,67.1 51.6,63.9 50.0,70.0 48.4,63.9 42.9,67.1 46.1,61.6 40.0,60.0 46.1,58.4 42.9,52.9 48.4,56.1" class="gw"/></svg></div><div data-n="9"><svg viewBox="0 0 100 100" role="img" aria-label="Farepiktogram: Miljøfare"><polygon points="50,5 95,50 50,95 5,50" class="gd"/><path d="M37 74V40M37 50L28 41M37 46L45 35M37 58L47 51M37 64L29 58" class="gks" stroke-width="3" stroke-linecap="round"/><ellipse cx="59" cy="68" rx="11" ry="5" class="gk"/><polygon points="69,68 78,62 78,74" class="gk"/><circle cx="53" cy="67" r="1.8" class="gw"/><rect x="24" y="75" width="54" height="2.5" class="gk"/></svg></div>
+  </template>
 </section>
 
 <!-- ======================= GENERALPRØVE ======================= -->
@@ -4027,7 +4081,7 @@ function sub(f){ return f.replace(/\d/g, d => SUBS[d]); }
 
 /* ---------- lagring (bare denne nettleseren) ---------- */
 const KEY = "kjemiruta-v1";
-let state = {done:{}, checks:{}, drafts:{}, scores:{}, bal:{}, last:null};
+let state = {done:{}, checks:{}, drafts:{}, scores:{}, bal:{}, last:null, quizBest:null};
 try {
   const raw = localStorage.getItem(KEY);
   if (raw) { const s = JSON.parse(raw); if (s && typeof s === "object") for (const k in state) if (s[k] != null) state[k] = s[k]; }
@@ -4036,7 +4090,7 @@ let saveT = null;
 function save(){ clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }, 250); }
 
 const MODS = []; for (let i = 0; i <= 13; i++) MODS.push("wp" + i);
-const VIEWS = ["start"].concat(MODS, ["generalprove", "puggkort", "jukselapp"]);
+const VIEWS = ["start"].concat(MODS, ["generalprove", "puggkort", "farequiz", "jukselapp"]);
 const TITLES = {};
 $$("#rail-list a[data-wp]").forEach(a => { const sp = a.querySelectorAll("span"); TITLES[a.dataset.wp] = sp[sp.length - 1].textContent; });
 
@@ -4056,6 +4110,7 @@ function show(id){
   if (MODS.includes(view)) { state.last = view; save(); }
   updateProgress();
   if (view === "puggkort") fcInit();
+  if (view === "farequiz") quizInit();
 }
 window.addEventListener("hashchange", () => show(decodeURIComponent(location.hash.slice(1))));
 
@@ -4385,6 +4440,110 @@ function fcShow(){
 }
 function fcFlip(){ if (!deck.length) return; flipped = !flipped; $("#fc-def").hidden = !flipped; $("#fc-hint").hidden = flipped; }
 function fcNext(known){ if (!deck.length) return; const i = deck.shift(); if (!known) deck.push(i); fcShow(); }
+
+/* ---------- farequiz ---------- */
+const GHS = [
+  {n: 1, code: "GHS01", name: "Eksploderende bombe", fare: "Eksplosjonsfarlig",
+   list: ["Eksplosiver", "Selvreaktive stoffer og stoffblandinger", "Organiske peroksider"],
+   ex: "Sprengstoff og ammunisjon. Kan eksplodere ved støt, varme, friksjon eller gnist.",
+   q: "Stoffet kan eksplodere hvis det blir utsatt for støt eller varme."},
+  {n: 2, code: "GHS02", name: "Flamme", fare: "Brannfarlig",
+   list: ["Brennbare væsker, gasser og faste stoffer", "Pyrofore stoffer og stoffblandinger", "Selvopphetende stoffer", "Utvikler brannfarlige gasser", "Selvreaktive stoffer og stoffblandinger", "Organiske peroksider"],
+   ex: "Bensin, aceton, propan og hydrogen. Lavt flammepunkt betyr at dampen kan antennes av en gnist.",
+   q: "Bensin avgir brennbar damp selv i kulde, og en gnist kan tenne den."},
+  {n: 3, code: "GHS03", name: "Flamme over sirkel", fare: "Oksiderende",
+   list: ["Oksiderende stoffer"],
+   ex: "Oksygengass og konsentrert hydrogenperoksid. Stoffet avgir oksygen og gjør en brann mye kraftigere.",
+   q: "Stoffet brenner ikke selv, men avgir oksygen og gjør en brann kraftigere."},
+  {n: 4, code: "GHS04", name: "Gassflaske", fare: "Gass under trykk",
+   list: ["Gasser under trykk"],
+   ex: "Oksygen-, acetylen-, nitrogen- og CO₂-flasker. Kan eksplodere ved oppvarming, og nedkjølt gass gir frostskader.",
+   q: "En stålflaske med nitrogen komprimert til 200 bar."},
+  {n: 5, code: "GHS05", name: "Etsing", fare: "Etsende",
+   list: ["Hudetsing", "Øyeskade", "Etsende på metaller"],
+   ex: "Saltsyre, svovelsyre og lut. Ødelegger hud og øyne og tærer på metall.",
+   q: "Konsentrert svovelsyre gir alvorlige brannsår på huden og tærer på stål."},
+  {n: 6, code: "GHS06", name: "Hodeskalle og bein", fare: "Akutt giftig",
+   list: ["Akutt giftighet"],
+   ex: "Hydrogensulfid og karbonmonoksid. Selv små mengder kan gi alvorlig forgiftning eller død.",
+   q: "Selv en liten mengde hydrogensulfid i lufta kan være dødelig."},
+  {n: 7, code: "GHS07", name: "Utropstegn", fare: "Helsefare, mindre alvorlig",
+   list: ["Irriterende for hud og øyne", "Hudsensibiliserende", "Akutt giftighet (skadelig)", "Narkotiske effekter", "Irriterende for luftveiene", "Farlig for ozonlaget"],
+   ex: "Aceton: damp kan gi døsighet og svimmelhet, og væsken irriterer øynene.",
+   q: "Dampen fra aceton kan gjøre deg døsig og svimmel, og væsken svir i øynene."},
+  {n: 8, code: "GHS08", name: "Helsefare", fare: "Alvorlig eller kronisk helsefare",
+   list: ["Kreftfremkallende", "Mutagenitet", "Reproduksjonstoksisitet", "Sensibiliserende ved innånding", "Målorgantoksisitet", "Aspirasjonsfare"],
+   ex: "Benzen, bensin og diesel. Langsiktige skader inne i kroppen, eller dødelig hvis væsken svelges og kommer ned i lungene.",
+   q: "Benzen kan gi kreft etter lang tids eksponering."},
+  {n: 9, code: "GHS09", name: "Miljø", fare: "Miljøfare",
+   list: ["Farlig for vannmiljøet, akutt", "Farlig for vannmiljøet, kronisk"],
+   ex: "Diesel, bensin og klorin. Giftig for fisk og annet liv i vann, ofte med langvarig virkning.",
+   q: "Diesel er giftig for fisk og annet liv i sjøen."}
+];
+let gq = null, quizReady = false;
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function ghsIcon(n){ const t = $("#ghs-tpl"); const svg = t && t.content.querySelector('[data-n="' + n + '"] svg'); return svg ? svg.cloneNode(true) : el("span", null, "GHS0" + n); }
+function quizInit(){
+  if (quizReady || !$("#quiz-box")) return; quizReady = true;
+  $("#quiz-mode").addEventListener("change", quizStart);
+  $("#quiz-next").addEventListener("click", () => { gq.i++; quizRender(); });
+  quizBestShow(); quizStart();
+}
+function quizBestShow(){ const b = $("#quiz-best"); if (b) b.textContent = state.quizBest != null ? "Beste runde: " + state.quizBest + " av 9" : ""; }
+function quizStart(){ gq = {order: shuffle(GHS.map((g, i) => i)), i: 0, right: 0, mode: $("#quiz-mode").value}; quizRender(); }
+function quizRender(){
+  const box = $("#quiz-box"), next = $("#quiz-next");
+  box.textContent = ""; next.hidden = true;
+  if (gq.i >= gq.order.length) {
+    box.append(el("p", "label", "Runden er ferdig"));
+    box.append(el("p", "quiz-score", gq.right + " av 9 riktige"));
+    box.append(el("p", null, gq.right === 9 ? "Alle riktige. Du kan piktogrammene." : gq.right >= 7 ? "Bra. Ta en runde til og se om du får alle ni." : "Les oversikten i WP13 en gang til, og prøv igjen."));
+    const again = el("button", "btn primary", "Ta quizen på nytt"); again.type = "button"; again.addEventListener("click", quizStart);
+    box.append(again);
+    if (state.quizBest == null || gq.right > state.quizBest) { state.quizBest = gq.right; save(); }
+    quizBestShow();
+    return;
+  }
+  const g = GHS[gq.order[gq.i]];
+  const mode = gq.mode === "blandet" ? (Math.random() < 0.5 ? "bilde" : "stoff") : gq.mode;
+  const opts = shuffle([g].concat(shuffle(GHS.filter(x => x !== g)).slice(0, 3)));
+  const top = el("div", "quiz-top");
+  top.append(el("span", null, "Spørsmål " + (gq.i + 1) + " av 9"), el("span", null, gq.right + " riktige så langt"));
+  box.append(top);
+  const answer = (btn, o, all) => {
+    all.forEach(b => { b.disabled = true; });
+    const ok = o === g;
+    btn.classList.add(ok ? "right" : "wrong");
+    if (!ok) all.forEach(b => { if (b.dataset.n === String(g.n)) b.classList.add("right"); });
+    if (ok) gq.right++;
+    top.lastChild.textContent = gq.right + " riktige så langt";
+    const ex = el("div", "quiz-expl");
+    ex.append(ghsIcon(g.n));
+    const txt = el("div");
+    txt.append(el("p", "quiz-verdict " + (ok ? "ok" : "no"), ok ? "Riktig!" : "Ikke riktig. Svaret er " + g.fare.toLowerCase() + "."));
+    txt.append(el("h3", null, g.code + " · " + g.name + " · " + g.fare));
+    const ul = el("ul"); g.list.forEach(t => ul.append(el("li", null, t))); txt.append(ul);
+    txt.append(el("p", "small", "Eksempel: " + g.ex));
+    ex.append(txt); box.append(ex);
+    next.textContent = gq.i === gq.order.length - 1 ? "Se resultatet" : "Neste spørsmål";
+    next.hidden = false; next.focus();
+  };
+  if (mode === "bilde") {
+    box.append(el("p", "quiz-q", "Hva betyr dette farepiktogrammet?"));
+    const big = el("div", "quiz-big"); big.append(ghsIcon(g.n)); box.append(big);
+    const wrap = el("div", "quiz-opts"); const btns = [];
+    opts.forEach(o => { const b = el("button", null, o.fare); b.type = "button"; b.dataset.n = o.n; btns.push(b); wrap.append(b); });
+    btns.forEach((b, k) => b.addEventListener("click", () => answer(b, opts[k], btns)));
+    box.append(wrap);
+  } else {
+    box.append(el("p", "quiz-q", "Hvilket piktogram hører til?"));
+    box.append(el("p", "lede", g.q));
+    const wrap = el("div", "quiz-icons"); const btns = [];
+    opts.forEach(o => { const b = el("button"); b.type = "button"; b.dataset.n = o.n; b.setAttribute("aria-label", o.name); b.append(ghsIcon(o.n)); btns.push(b); wrap.append(b); });
+    btns.forEach((b, k) => b.addEventListener("click", () => answer(b, opts[k], btns)));
+    box.append(wrap);
+  }
+}
 
 /* ---------- generalprøve ---------- */
 function gpInit(){
