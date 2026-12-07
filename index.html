@@ -413,6 +413,9 @@ figure>svg{max-width:min(100%,640px)}
 .quiz-verdict{font-weight:600}
 .quiz-verdict.ok{color:var(--good)}.quiz-verdict.no{color:var(--bad)}
 .quiz-score{font-family:var(--f-display);font-weight:700;font-size:2.4rem;line-height:1}
+.quiz-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.quiz-in{flex:1 1 240px;font-size:1.05rem;padding:9px 12px}
+.quiz-verdict.mid{color:var(--land-ink)}
 </style>
 </head>
 <body>
@@ -3658,16 +3661,8 @@ figure>svg{max-width:min(100%,640px)}
     <h1>Farequiz</h1>
     <ul class="meta"><li><b>Piktogrammer</b>GHS01–GHS09</li><li><b>Tid</b>ca. 5 min per runde</li></ul>
   </header>
-  <p class="lede">Ni spørsmål per runde, ett for hvert farepiktogram. Etter hvert svar får du forklaringen: hva piktogrammet heter, hvilke fareklasser det dekker, og et eksempel fra livet om bord.</p>
-  <div class="ansrow">
-    <label for="quiz-mode">Spørsmålstype:</label>
-    <select id="quiz-mode">
-      <option value="blandet">Blandet</option>
-      <option value="bilde">Se bildet, velg betydningen</option>
-      <option value="stoff">Les situasjonen, velg bildet</option>
-    </select>
-    <span class="small" id="quiz-best"></span>
-  </div>
+  <p class="lede">Du ser ett farepiktogram om gangen og skriver selv hva det betyr. Ni bilder per runde. Etter hvert svar får du fasiten: navnet, fareklassene og et eksempel fra livet om bord.</p>
+  <p class="small">Skriv navnet eller hva det betyr, for eksempel «brannfarlig» eller «GHS02». <span id="quiz-best"></span></p>
   <div class="quiz-card" id="quiz-box" aria-live="polite">
     <p>Quizen starter når siden er lastet.</p>
   </div>
@@ -4442,55 +4437,65 @@ function fcFlip(){ if (!deck.length) return; flipped = !flipped; $("#fc-def").hi
 function fcNext(known){ if (!deck.length) return; const i = deck.shift(); if (!known) deck.push(i); fcShow(); }
 
 /* ---------- farequiz ---------- */
+// keys: ord som godkjennes (fra starten av et ord). not: ord som gjør svaret feil. near: «nesten».
 const GHS = [
   {n: 1, code: "GHS01", name: "Eksploderende bombe", fare: "Eksplosjonsfarlig",
+   keys: ["eksplo", "bombe", "spreng"],
    list: ["Eksplosiver", "Selvreaktive stoffer og stoffblandinger", "Organiske peroksider"],
-   ex: "Sprengstoff og ammunisjon. Kan eksplodere ved støt, varme, friksjon eller gnist.",
-   q: "Stoffet kan eksplodere hvis det blir utsatt for støt eller varme."},
+   ex: "Sprengstoff og ammunisjon. Kan eksplodere ved støt, varme, friksjon eller gnist."},
   {n: 2, code: "GHS02", name: "Flamme", fare: "Brannfarlig",
+   keys: ["brann", "brenn", "brand", "flamme", "antenn"], not: ["sirkel", "oksid", "oksy"],
    list: ["Brennbare væsker, gasser og faste stoffer", "Pyrofore stoffer og stoffblandinger", "Selvopphetende stoffer", "Utvikler brannfarlige gasser", "Selvreaktive stoffer og stoffblandinger", "Organiske peroksider"],
-   ex: "Bensin, aceton, propan og hydrogen. Lavt flammepunkt betyr at dampen kan antennes av en gnist.",
-   q: "Bensin avgir brennbar damp selv i kulde, og en gnist kan tenne den."},
+   ex: "Bensin, aceton, propan og hydrogen. Lavt flammepunkt betyr at dampen kan antennes av en gnist."},
   {n: 3, code: "GHS03", name: "Flamme over sirkel", fare: "Oksiderende",
+   keys: ["oksid", "oksy", "sirkel"], near: ["flamme", "brann"],
    list: ["Oksiderende stoffer"],
-   ex: "Oksygengass og konsentrert hydrogenperoksid. Stoffet avgir oksygen og gjør en brann mye kraftigere.",
-   q: "Stoffet brenner ikke selv, men avgir oksygen og gjør en brann kraftigere."},
+   ex: "Oksygengass og konsentrert hydrogenperoksid. Stoffet avgir oksygen og gjør en brann mye kraftigere."},
   {n: 4, code: "GHS04", name: "Gassflaske", fare: "Gass under trykk",
+   keys: ["gass", "trykk", "flaske", "sylinder"],
    list: ["Gasser under trykk"],
-   ex: "Oksygen-, acetylen-, nitrogen- og CO₂-flasker. Kan eksplodere ved oppvarming, og nedkjølt gass gir frostskader.",
-   q: "En stålflaske med nitrogen komprimert til 200 bar."},
+   ex: "Oksygen-, acetylen-, nitrogen- og CO₂-flasker. Kan eksplodere ved oppvarming, og nedkjølt gass gir frostskader."},
   {n: 5, code: "GHS05", name: "Etsing", fare: "Etsende",
+   keys: ["ets", "korros", "tær"],
    list: ["Hudetsing", "Øyeskade", "Etsende på metaller"],
-   ex: "Saltsyre, svovelsyre og lut. Ødelegger hud og øyne og tærer på metall.",
-   q: "Konsentrert svovelsyre gir alvorlige brannsår på huden og tærer på stål."},
+   ex: "Saltsyre, svovelsyre og lut. Ødelegger hud og øyne og tærer på metall."},
   {n: 6, code: "GHS06", name: "Hodeskalle og bein", fare: "Akutt giftig",
+   keys: ["gift", "hodeskalle", "skalle", "dødelig", "dodelig"],
    list: ["Akutt giftighet"],
-   ex: "Hydrogensulfid og karbonmonoksid. Selv små mengder kan gi alvorlig forgiftning eller død.",
-   q: "Selv en liten mengde hydrogensulfid i lufta kan være dødelig."},
-  {n: 7, code: "GHS07", name: "Utropstegn", fare: "Helsefare, mindre alvorlig",
+   ex: "Hydrogensulfid og karbonmonoksid. Selv små mengder kan gi alvorlig forgiftning eller død."},
+  {n: 7, code: "GHS07", name: "Utropstegn", fare: "Irriterende eller skadelig",
+   keys: ["utrop", "irrit", "skadelig", "narkot", "døsig"], near: ["helsefare", "gift"],
    list: ["Irriterende for hud og øyne", "Hudsensibiliserende", "Akutt giftighet (skadelig)", "Narkotiske effekter", "Irriterende for luftveiene", "Farlig for ozonlaget"],
-   ex: "Aceton: damp kan gi døsighet og svimmelhet, og væsken irriterer øynene.",
-   q: "Dampen fra aceton kan gjøre deg døsig og svimmel, og væsken svir i øynene."},
+   ex: "Aceton: damp kan gi døsighet og svimmelhet, og væsken irriterer øynene."},
   {n: 8, code: "GHS08", name: "Helsefare", fare: "Alvorlig eller kronisk helsefare",
+   keys: ["helsefare", "kronisk", "alvorlig", "kreft", "mutagen", "reproduk", "aspirasjon", "målorgan"],
    list: ["Kreftfremkallende", "Mutagenitet", "Reproduksjonstoksisitet", "Sensibiliserende ved innånding", "Målorgantoksisitet", "Aspirasjonsfare"],
-   ex: "Benzen, bensin og diesel. Langsiktige skader inne i kroppen, eller dødelig hvis væsken svelges og kommer ned i lungene.",
-   q: "Benzen kan gi kreft etter lang tids eksponering."},
+   ex: "Benzen, bensin og diesel. Langsiktige skader inne i kroppen, eller dødelig hvis væsken svelges og kommer ned i lungene."},
   {n: 9, code: "GHS09", name: "Miljø", fare: "Miljøfare",
+   keys: ["miljø", "miljo", "vannmiljø", "fisk", "natur"],
    list: ["Farlig for vannmiljøet, akutt", "Farlig for vannmiljøet, kronisk"],
-   ex: "Diesel, bensin og klorin. Giftig for fisk og annet liv i vann, ofte med langvarig virkning.",
-   q: "Diesel er giftig for fisk og annet liv i sjøen."}
+   ex: "Diesel, bensin og klorin. Giftig for fisk og annet liv i vann, ofte med langvarig virkning."}
 ];
 let gq = null, quizReady = false;
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function ghsIcon(n){ const t = $("#ghs-tpl"); const svg = t && t.content.querySelector('[data-n="' + n + '"] svg'); return svg ? svg.cloneNode(true) : el("span", null, "GHS0" + n); }
+function wordStart(text, key){ return new RegExp("(^|[^a-zæøå])" + key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(text); }
+function gradeGhs(g, raw){
+  const s = raw.toLowerCase().replace(/\s+/g, " ").trim();
+  const code = s.match(/ghs\s*0?(\d)(?!\d)/);
+  if (code) return Number(code[1]) === g.n ? "ok" : "no";
+  if ((g.not || []).some(k => wordStart(s, k))) return "no";
+  if (g.keys.some(k => wordStart(s, k))) return "ok";
+  if ((g.near || []).some(k => wordStart(s, k))) return "near";
+  return "no";
+}
 function quizInit(){
   if (quizReady || !$("#quiz-box")) return; quizReady = true;
-  $("#quiz-mode").addEventListener("change", quizStart);
   $("#quiz-next").addEventListener("click", () => { gq.i++; quizRender(); });
   quizBestShow(); quizStart();
 }
-function quizBestShow(){ const b = $("#quiz-best"); if (b) b.textContent = state.quizBest != null ? "Beste runde: " + state.quizBest + " av 9" : ""; }
-function quizStart(){ gq = {order: shuffle(GHS.map((g, i) => i)), i: 0, right: 0, mode: $("#quiz-mode").value}; quizRender(); }
+function quizBestShow(){ const b = $("#quiz-best"); if (b) b.textContent = state.quizBest != null ? "Beste runde: " + state.quizBest + " av 9." : ""; }
+function quizStart(){ gq = {order: shuffle(GHS.map((g, i) => i)), i: 0, right: 0}; quizRender(); }
 function quizRender(){
   const box = $("#quiz-box"), next = $("#quiz-next");
   box.textContent = ""; next.hidden = true;
@@ -4505,44 +4510,49 @@ function quizRender(){
     return;
   }
   const g = GHS[gq.order[gq.i]];
-  const mode = gq.mode === "blandet" ? (Math.random() < 0.5 ? "bilde" : "stoff") : gq.mode;
-  const opts = shuffle([g].concat(shuffle(GHS.filter(x => x !== g)).slice(0, 3)));
   const top = el("div", "quiz-top");
-  top.append(el("span", null, "Spørsmål " + (gq.i + 1) + " av 9"), el("span", null, gq.right + " riktige så langt"));
+  const scoreTxt = el("span", null, gq.right + " riktige så langt");
+  top.append(el("span", null, "Bilde " + (gq.i + 1) + " av 9"), scoreTxt);
   box.append(top);
-  const answer = (btn, o, all) => {
-    all.forEach(b => { b.disabled = true; });
-    const ok = o === g;
-    btn.classList.add(ok ? "right" : "wrong");
-    if (!ok) all.forEach(b => { if (b.dataset.n === String(g.n)) b.classList.add("right"); });
-    if (ok) gq.right++;
-    top.lastChild.textContent = gq.right + " riktige så langt";
-    const ex = el("div", "quiz-expl");
-    ex.append(ghsIcon(g.n));
+  box.append(el("p", "quiz-q", "Hva betyr dette farepiktogrammet?"));
+  const big = el("div", "quiz-big"); big.append(ghsIcon(g.n)); box.append(big);
+  const form = el("form", "quiz-form");
+  const inp = el("input", "quiz-in"); inp.type = "text"; inp.id = "quiz-in"; inp.autocomplete = "off"; inp.spellcheck = false;
+  inp.setAttribute("aria-label", "Ditt svar"); inp.placeholder = "Skriv hva det betyr …";
+  const check = el("button", "btn primary", "Sjekk"); check.type = "submit";
+  const show = el("button", "btn", "Vis svaret"); show.type = "button";
+  form.append(inp, check, show); box.append(form);
+  const hint = el("p", "fb", ""); box.append(hint);
+  let done = false;
+  const reveal = (verdict) => {
+    if (done) return; done = true;
+    inp.disabled = true; check.disabled = true; show.disabled = true; hint.textContent = "";
+    if (verdict === "ok") gq.right++;
+    scoreTxt.textContent = gq.right + " riktige så langt";
+    const ex = el("div", "quiz-expl"); ex.append(ghsIcon(g.n));
     const txt = el("div");
-    txt.append(el("p", "quiz-verdict " + (ok ? "ok" : "no"), ok ? "Riktig!" : "Ikke riktig. Svaret er " + g.fare.toLowerCase() + "."));
+    const msg = verdict === "ok" ? "Riktig!" : verdict === "near" ? "Nesten, men ikke helt." : verdict === "skip" ? "Fasit:" : "Ikke riktig.";
+    const v = el("p", "quiz-verdict " + (verdict === "ok" ? "ok" : verdict === "near" ? "mid" : "no"), msg);
+    txt.append(v);
     txt.append(el("h3", null, g.code + " · " + g.name + " · " + g.fare));
     const ul = el("ul"); g.list.forEach(t => ul.append(el("li", null, t))); txt.append(ul);
     txt.append(el("p", "small", "Eksempel: " + g.ex));
+    if (verdict === "no" || verdict === "near") {
+      const own = el("button", "btn", "Jeg mente det samme, gi meg poenget"); own.type = "button";
+      own.addEventListener("click", () => { gq.right++; scoreTxt.textContent = gq.right + " riktige så langt"; v.className = "quiz-verdict ok"; v.textContent = "Godkjent av deg."; own.remove(); });
+      txt.append(own);
+    }
     ex.append(txt); box.append(ex);
-    next.textContent = gq.i === gq.order.length - 1 ? "Se resultatet" : "Neste spørsmål";
+    next.textContent = gq.i === gq.order.length - 1 ? "Se resultatet" : "Neste bilde";
     next.hidden = false; next.focus();
   };
-  if (mode === "bilde") {
-    box.append(el("p", "quiz-q", "Hva betyr dette farepiktogrammet?"));
-    const big = el("div", "quiz-big"); big.append(ghsIcon(g.n)); box.append(big);
-    const wrap = el("div", "quiz-opts"); const btns = [];
-    opts.forEach(o => { const b = el("button", null, o.fare); b.type = "button"; b.dataset.n = o.n; btns.push(b); wrap.append(b); });
-    btns.forEach((b, k) => b.addEventListener("click", () => answer(b, opts[k], btns)));
-    box.append(wrap);
-  } else {
-    box.append(el("p", "quiz-q", "Hvilket piktogram hører til?"));
-    box.append(el("p", "lede", g.q));
-    const wrap = el("div", "quiz-icons"); const btns = [];
-    opts.forEach(o => { const b = el("button"); b.type = "button"; b.dataset.n = o.n; b.setAttribute("aria-label", o.name); b.append(ghsIcon(o.n)); btns.push(b); wrap.append(b); });
-    btns.forEach((b, k) => b.addEventListener("click", () => answer(b, opts[k], btns)));
-    box.append(wrap);
-  }
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!inp.value.trim()) { hint.className = "fb no"; hint.textContent = "Skriv et svar først, eller trykk «Vis svaret»."; inp.focus(); return; }
+    reveal(gradeGhs(g, inp.value));
+  });
+  show.addEventListener("click", () => reveal("skip"));
+  inp.focus({preventScroll: true});
 }
 
 /* ---------- generalprøve ---------- */
