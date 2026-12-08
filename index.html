@@ -416,6 +416,12 @@ figure>svg{max-width:min(100%,640px)}
 .quiz-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .quiz-in{flex:1 1 240px;font-size:1.05rem;padding:9px 12px}
 .quiz-verdict.mid{color:var(--land-ink)}
+.e2-opts{display:flex;flex-direction:column;gap:8px}
+.e2-opts label{display:block;background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:9px 12px;cursor:pointer;line-height:1.4}
+.e2-opts label:hover{border-color:var(--ink-2)}
+.e2-opts input{accent-color:var(--magenta);margin:0 10px 0 0;vertical-align:-1px}
+.e2-opts label.right{background:var(--good-tint);border-color:var(--good)}
+.e2-opts label.wrong{background:var(--bad-tint);border-color:var(--bad)}
 </style>
 </head>
 <body>
@@ -427,6 +433,7 @@ figure>svg{max-width:min(100%,640px)}
   <nav class="topnav" aria-label="Hovedmeny">
     <a href="#start" data-nav="start">Ruteplan</a>
     <a href="#generalprove" data-nav="generalprove">Generalprøve</a>
+    <a href="#proveeksamen" data-nav="proveeksamen">Prøveeksamen 2</a>
     <a href="#puggkort" data-nav="puggkort">Pugg-kort</a>
     <a href="#farequiz" data-nav="farequiz">Farequiz</a>
     <a href="#jukselapp" data-nav="jukselapp">Jukselapp</a>
@@ -454,6 +461,7 @@ figure>svg{max-width:min(100%,640px)}
     <li><a href="#wp12" data-wp="wp12"><span class="dot"></span><span class="wpn">WP12</span><span>Redoks, korrosjon og batterier</span></a></li>
     <li><a href="#wp13" data-wp="wp13"><span class="dot"></span><span class="wpn">WP13</span><span>Sikkerhet og CBRN</span></a></li>
     <li><a href="#generalprove" data-wp="generalprove"><span class="dot"></span><span class="wpn">ANK</span><span>Generalprøve</span></a></li>
+    <li><a href="#proveeksamen" data-wp="proveeksamen"><span class="dot"></span><span class="wpn">EKS</span><span>Prøveeksamen 2</span></a></li>
   </ol>
 </aside>
 
@@ -3690,6 +3698,7 @@ figure>svg{max-width:min(100%,640px)}
       <li>Når tiden er ute: åpne løsningsforslaget og «Sensor ser etter» for hver deloppgave, og gi deg selv poeng. Summen regnes ut nederst.</li>
       <li><b>Mål:</b> minst 9 av 10 poeng på hver deloppgave. Der du får under 8, sender poengtelleren deg tilbake til riktig veipunkt.</li>
       <li>Ta gjerne en tidligere eksamen på tid etterpå.</li>
+      <li>Klar for mer? <a href="#proveeksamen">Prøveeksamen 2</a> er litt vanskeligere.</li>
     </ul>
   </div>
 
@@ -3915,6 +3924,465 @@ figure>svg{max-width:min(100%,640px)}
   <div class="gp-sum" aria-live="polite"><span class="big" id="gp-total">0 / 160</span><span id="gp-pct">0 deloppgaver rettet</span><button type="button" class="btn" id="gp-jump">Se resultat</button></div>
 </section>
 
+<!-- ======================= PRØVEEKSAMEN 2 ======================= -->
+<section class="view" id="proveeksamen" hidden>
+  <header class="mod-head">
+    <p class="eyebrow">Ekstra · vanskeligere</p>
+    <h1>Prøveeksamen 2</h1>
+    <ul class="meta"><li><b>Format</b>skriftlig skoleeksamen</li><li><b>Oppgaver</b>5 med 22 deloppgaver</li><li><b>Vekting</b>alle deloppgaver teller likt</li><li><b>Tid</b>4 timer</li></ul>
+  </header>
+  <div class="kort">
+    <h2 class="label">Slik gjør du det</h2>
+    <ul>
+      <li>Samme oppsett som en ordinær skoleeksamen i emnet: fem oppgaver, like vektede deloppgaver, flervalg, spenningsrekken og et utdrag av et sikkerhetsdatablad.</li>
+      <li>Oppgavene er nye og litt vanskeligere enn generalprøven, med flere regnesteg og flere spørsmål der du må koble temaer sammen.</li>
+      <li><b>Hjelpemidler:</b> kalkulator og vedleggene nederst på siden. Periodesystemet åpner du med knappen øverst.</li>
+      <li>Svar her eller på papir. Etterpå åpner du løsningsforslaget og «Sensor ser etter», og gir deg selv 0–10 poeng per deloppgave. Flervalget kan rettes automatisk.</li>
+    </ul>
+  </div>
+
+  <!-- ---------------- OPPGAVE 1 ---------------- -->
+  <div class="gp-task">
+    <h2>Oppgave 1 · Stoffer, isotoper og bindinger</h2>
+    <p class="gp-intro">I tabellen under er stoffnavnene og stofftypene blandet sammen. Det stemmer for eksempel ikke at messing er en edelgass.</p>
+    <div class="tablewrap"><table class="tbl" style="max-width:520px">
+      <thead><tr><th>Stoffnavn</th><th>Type stoff</th></tr></thead>
+      <tbody>
+        <tr><td>Messing</td><td>Edelgass</td></tr>
+        <tr><td>Argon</td><td>Homogen blanding (løsning)</td></tr>
+        <tr><td>Svovel</td><td>Ionekrystall</td></tr>
+        <tr><td>Kalsiumoksid</td><td>Legering</td></tr>
+        <tr><td>Ammoniakk</td><td>Ikke-metall</td></tr>
+        <tr><td>Sjøvann</td><td>Molekyl</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="ex" data-id="e2-1a" data-wp="wp3">
+      <div class="ex-head"><span class="ex-num">1a</span><span class="pts">10 poeng</span></div>
+      <p class="q">Skriv opp riktig stoffnavn sammen med riktig type stoff. Angi også hva som holder hvert stoff sammen: metallbinding, kovalent binding, ionebinding eller bare svake krefter mellom atomer.</p>
+      <div class="open-ex" data-points="10"><textarea id="ta-e2-1a" placeholder="Skriv svaret ditt her …"></textarea></div>
+      <details class="sol"><summary>Løsningsforslag</summary><div>
+        <ul>
+          <li><b>Messing: legering.</b> Kobber og sink. Metallbinding.</li>
+          <li><b>Argon: edelgass.</b> Fullt ytterste skall, så ingen kjemiske bindinger. Atomene holdes bare sammen av svake dispersjonskrefter, og argon er en gass.</li>
+          <li><b>Svovel: ikke-metall.</b> Kovalente bindinger mellom svovelatomene.</li>
+          <li><b>Kalsiumoksid (CaO): ionekrystall.</b> Ionebinding mellom Ca<sup>2+</sup> og O<sup>2−</sup>. EN-forskjell 3,5 − 1,0 = 2,5.</li>
+          <li><b>Ammoniakk (NH<sub>3</sub>): molekyl.</b> Polare kovalente bindinger (N–H: 0,9).</li>
+          <li><b>Sjøvann: homogen blanding (løsning).</b> Ioner som Na<sup>+</sup> og Cl<sup>−</sup> løst i vann. Ingen fast formel.</li>
+        </ul>
+      </div></details>
+      <details class="sol"><summary>Sensor ser etter</summary><div><ul><li>Seks riktige par (6 p).</li><li>Riktig bindingstype eller kraft for hvert stoff (4 p). Argon uten kjemiske bindinger er det mange glemmer.</li></ul></div></details>
+      <div class="ansrow"><label for="sc-e2-1a">Mine poeng:</label><input class="score-in" id="sc-e2-1a" data-score="e2-1a" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+
+    <div class="ex" data-id="e2-1b" data-wp="wp1">
+      <div class="ex-head"><span class="ex-num">1b</span><span class="pts">10 poeng</span></div>
+      <p class="q">Klor finnes naturlig som ³⁵Cl (75,8 %, masse 34,97 u) og ³⁷Cl (24,2 %, masse 36,97 u). Forklar hva isotoper er. Vis med regning hvorfor atommassen til klor i periodesystemet er 35,45 u og ikke et heltall. Hvor mange protoner, nøytroner og elektroner har ionet ³⁷Cl<sup>−</sup>?</p>
+      <div class="open-ex" data-points="10"><textarea id="ta-e2-1b" placeholder="Skriv svaret ditt her …"></textarea></div>
+      <details class="sol"><summary>Løsningsforslag</summary><div>
+        <p>Isotoper er varianter av samme grunnstoff, med likt antall protoner, men ulikt antall nøytroner, og derfor ulik masse.</p>
+        <p>Atommassen i periodesystemet er et vektet gjennomsnitt av isotopene slik de forekommer i naturen: 0,758 · 34,97 u + 0,242 · 36,97 u = 26,51 u + 8,95 u = <b>35,45 u</b>. Derfor er den ikke et heltall.</p>
+        <p>³⁷Cl<sup>−</sup>: <b>17 protoner</b> (atomnummer), <b>37 − 17 = 20 nøytroner</b>, og <b>17 + 1 = 18 elektroner</b>, fordi ionet har tatt opp ett ekstra elektron.</p>
+      </div></details>
+      <details class="sol"><summary>Sensor ser etter</summary><div><ul><li>Definisjon av isotop (3 p).</li><li>Vektet gjennomsnitt, regnet ut (4 p).</li><li>Tre riktige tall for ionet (3 p).</li></ul></div></details>
+      <div class="ansrow"><label for="sc-e2-1b">Mine poeng:</label><input class="score-in" id="sc-e2-1b" data-score="e2-1b" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+
+    <div class="ex" data-id="e2-1c" data-wp="wp4">
+      <div class="ex-head"><span class="ex-num">1c</span><span class="pts">10 poeng</span></div>
+      <p class="q">Ammoniakk løser seg svært godt i vann, mens argon nesten ikke løser seg. Forklar forskjellen.</p>
+      <div class="open-ex" data-points="10"><textarea id="ta-e2-1c" placeholder="Skriv svaret ditt her …"></textarea></div>
+      <details class="sol"><summary>Løsningsforslag</summary><div>
+        <p>Vann er et polart molekyl. Det løser best andre polare stoffer: likt løser likt.</p>
+        <p>Ammoniakk er polart. Det er en trigonal pyramide med ett ledig elektronpar, og N–H-bindingene er polare. H sitter rett på N, så ammoniakk danner hydrogenbindinger med vannmolekylene. I tillegg reagerer litt av ammoniakken med vann og danner NH<sub>4</sub><sup>+</sup> og OH<sup>−</sup>.</p>
+        <p>Argon er et enkelt, upolart atom med fullt ytterste skall. Det kan bare ha svake dispersjonskrefter til vannmolekylene og vinner ikke over hydrogenbindingene mellom vannmolekylene. Derfor løser det seg nesten ikke.</p>
+      </div></details>
+      <details class="sol"><summary>Sensor ser etter</summary><div><ul><li>Likt løser likt, med vann som polart (2 p).</li><li>Ammoniakk polart, med hydrogenbindinger til vann (5 p).</li><li>Argon upolart, bare svake krefter (3 p).</li></ul></div></details>
+      <div class="ansrow"><label for="sc-e2-1c">Mine poeng:</label><input class="score-in" id="sc-e2-1c" data-score="e2-1c" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+  </div>
+
+  <!-- ---------------- OPPGAVE 2 ---------------- -->
+  <div class="gp-task">
+    <h2>Oppgave 2 · Surt vaskevann fra eksosrenseren</h2>
+    <p class="gp-intro">Et fartøy renser eksosen for svoveldioksid med sjøvann i en scrubber. En prøve av vaskevannet har pH 3,2. Før vannet kan slippes ut, skal pH være minst 6,5. Anta i hele oppgaven at surheten bare skyldes en sterk syre, og se bort fra bufferen i sjøvannet.</p>
+    <div class="ex" data-id="e2-2a" data-wp="wp11">
+      <div class="ex-head"><span class="ex-num">2a</span><span class="pts">10 poeng</span></div>
+      <p class="q">Regn ut konsentrasjonen av H<sub>3</sub>O<sup>+</sup> og OH<sup>−</sup> i vaskevannet, i mol/L.</p>
+      <div class="open-ex" data-points="10"><textarea id="ta-e2-2a" placeholder="Vis utregningen …"></textarea></div>
+      <details class="sol"><summary>Løsningsforslag</summary><div>
+        <p>[H<sub>3</sub>O<sup>+</sup>] = 10<sup>−3,2</sup> = <b>6,3 · 10<sup>−4</sup> mol/L</b>.</p>
+        <p>pOH = 14 − 3,2 = 10,8, så [OH<sup>−</sup>] = 10<sup>−10,8</sup> = <b>1,6 · 10<sup>−11</sup> mol/L</b>.</p>
+      </div></details>
+      <details class="sol"><summary>Sensor ser etter</summary><div><ul><li>Riktig [H<sub>3</sub>O<sup>+</sup>] (5 p).</li><li>pOH via pH + pOH = 14 og riktig [OH<sup>−</sup>] (5 p).</li></ul></div></details>
+      <div class="ansrow"><label for="sc-e2-2a">Mine poeng:</label><input class="score-in" id="sc-e2-2a" data-score="e2-2a" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+    <div class="ex" data-id="e2-2b" data-wp="wp11">
+      <div class="ex-head"><span class="ex-num">2b</span><span class="pts">10 poeng</span></div>
+      <p class="q">Hvor mange ganger høyere er konsentrasjonen av H<sub>3</sub>O<sup>+</sup> i vaskevannet enn i vann med pH 6,5? Forklar hva svaret sier om pH-skalaen.</p>
+      <div class="open-ex" data-points="10"><textarea id="ta-e2-2b" placeholder="Vis utregningen og forklar …"></textarea></div>
+      <details class="sol"><summary>Løsningsforslag</summary><div>
+        <p>Forholdet er 10<sup>−3,2</sup> / 10<sup>−6,5</sup> = 10<sup>6,5 − 3,2</sup> = 10<sup>3,3</sup> ≈ <b>2,0 · 10<sup>3</sup></b>, altså omtrent 2000 ganger høyere.</p>
+        <p>pH-skalaen er logaritmisk: ett pH-trinn er en faktor 10. En forskjell på 3,3 trinn er derfor en faktor på omtrent 2000, selv om tallene 3,2 og 6,5 ser like ut.</p>
+      </div></details>
+      <details class="sol"><summary>Sensor ser etter</summary><div><ul><li>Riktig forhold (6 p).</li><li>Forklaring av logaritmisk skala, faktor 10 per trinn (4 p).</li></ul></div></details>
+      <div class="ansrow"><label for="sc-e2-2b">Mine poeng:</label><input class="score-in" id="sc-e2-2b" data-score="e2-2b" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+    <div class="ex" data-id="e2-2c" data-wp="wp11">
+      <div class="ex-head"><span class="ex-num">2c</span><span class="pts">10 poeng</span></div>
+      <p class="q">For å heve pH tilsettes natronlut, NaOH. Skriv reaksjonsligningen for nøytraliseringen, si hvilket ion som er tilskuerion, og forklar hvorfor man bør tilsette luten gradvis.</p>
+      <div class="open-ex" data-points="10"><textarea id="ta-e2-2c" placeholder="Skriv svaret ditt her …"></textarea></div>
+      <details class="sol"><summary>Løsningsforslag</summary><div>
+        <p>NaOH er en sterk base og løses fullstendig: NaOH → Na<sup>+</sup> + OH<sup>−</sup>. Nettoreaksjonen er <b>H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup> → 2 H<sub>2</sub>O</b>. Hydroksidionene tar opp H<sup>+</sup>, konsentrasjonen av H<sub>3</sub>O<sup>+</sup> synker, og pH stiger.</p>
+        <p><b>Na<sup>+</sup></b> er tilskuerion. Det deltar ikke i reaksjonen (det samme gjelder syrens negative ion).</p>
+        <p>Nøytraliseringen er eksoterm. Gradvis tilsetting med omrøring hindrer kraftig oppvarming og sprut, og gjør det mulig å måle pH underveis, så man ikke tilsetter for mye og gjør vannet sterkt basisk.</p>
+      </div></details>
+      <details class="sol"><summary>Sensor ser etter</summary><div><ul><li>Riktig nettoreaksjon (4 p).</li><li>Na<sup>+</sup> som tilskuerion (2 p).</li><li>Eksoterm reaksjon og pH-kontroll som begrunnelse (4 p).</li></ul></div></details>
+      <div class="ansrow"><label for="sc-e2-2c">Mine poeng:</label><input class="score-in" id="sc-e2-2c" data-score="e2-2c" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+    <div class="ex" data-id="e2-2d" data-wp="wp8">
+      <div class="ex-head"><span class="ex-num">2d</span><span class="pts">10 poeng</span></div>
+      <p class="q">En tank inneholder 12,0 m<sup>3</sup> vaskevann med pH 3,2. Hvor mange mol OH<sup>−</sup> må tilsettes for å nøytralisere vannet til pH 7, og hvor mange gram NaOH tilsvarer det?</p>
+      <div class="open-ex" data-points="10"><textarea id="ta-e2-2d" placeholder="Vis utregningen …"></textarea></div>
+      <details class="sol"><summary>Løsningsforslag</summary><div>
+        <p>Volum: 12,0 m<sup>3</sup> = 12 000 L.</p>
+        <p>Mol H<sub>3</sub>O<sup>+</sup>: n = c · V = 6,31 · 10<sup>−4</sup> mol/L · 12 000 L = 7,57 mol. Ved pH 7 er [H<sub>3</sub>O<sup>+</sup>] = 10<sup>−7</sup> mol/L, som er så lite at det kan neglisjeres.</p>
+        <p>Hvert OH<sup>−</sup> nøytraliserer ett H<sub>3</sub>O<sup>+</sup>, så det trengs <b>7,6 mol OH<sup>−</sup></b>.</p>
+        <p>M(NaOH) = 22,99 + 16,00 + 1,008 = 40,00 g/mol. m = 7,57 mol · 40,00 g/mol = <b>303 g NaOH</b>.</p>
+      </div></details>
+      <details class="sol"><summary>Sensor ser etter</summary><div><ul><li>Volum i liter (2 p).</li><li>n = c · V for H<sub>3</sub>O<sup>+</sup> (3 p).</li><li>Molforhold 1 : 1 (2 p).</li><li>Riktig masse NaOH (3 p).</li></ul></div></details>
+      <div class="ansrow"><label for="sc-e2-2d">Mine poeng:</label><input class="score-in" id="sc-e2-2d" data-score="e2-2d" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+  </div>
+
+  <!-- ---------------- OPPGAVE 3 ---------------- -->
+  <div class="gp-task" id="e2-mc">
+    <h2>Oppgave 3 · Flervalg</h2>
+    <p class="gp-intro">Du trenger ikke begrunne svarene. Bare ett alternativ er riktig i hvert spørsmål. På papir svarer du slik: «3 a) A, 3 b) D …».</p>
+
+    <div class="ex e2-mc" data-id="e2-3a" data-wp="wp4" data-answer="C">
+      <div class="ex-head"><span class="ex-num">3a</span><span class="pts">10 poeng</span></div>
+      <p class="q">Hvilket molekyl er upolart selv om det har polare bindinger?</p>
+      <div class="e2-opts">
+        <label><input type="radio" name="e2-3a" value="A"> A: NH<sub>3</sub></label>
+        <label><input type="radio" name="e2-3a" value="B"> B: H<sub>2</sub>O</label>
+        <label><input type="radio" name="e2-3a" value="C"> C: CO<sub>2</sub></label>
+        <label><input type="radio" name="e2-3a" value="D"> D: HCl</label>
+      </div>
+      <details class="sol"><summary>Fasit</summary><div><p><b>C.</b> CO<sub>2</sub> er lineært og symmetrisk, så de to polare C=O-bindingene kansellerer hverandre.</p></div></details>
+      <div class="ansrow"><label for="sc-e2-3a">Mine poeng:</label><input class="score-in" id="sc-e2-3a" data-score="e2-3a" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+    <div class="ex e2-mc" data-id="e2-3b" data-wp="wp4" data-answer="C">
+      <div class="ex-head"><span class="ex-num">3b</span><span class="pts">10 poeng</span></div>
+      <p class="q">Hvilket av stoffene har høyest kokepunkt?</p>
+      <div class="e2-opts">
+        <label><input type="radio" name="e2-3b" value="A"> A: Metan, CH<sub>4</sub></label>
+        <label><input type="radio" name="e2-3b" value="B"> B: Propan, C<sub>3</sub>H<sub>8</sub></label>
+        <label><input type="radio" name="e2-3b" value="C"> C: Etanol, C<sub>2</sub>H<sub>5</sub>OH</label>
+        <label><input type="radio" name="e2-3b" value="D"> D: Hydrogensulfid, H<sub>2</sub>S</label>
+      </div>
+      <details class="sol"><summary>Fasit</summary><div><p><b>C.</b> Etanol har OH-gruppe og danner hydrogenbindinger. Kokepunkt 78 °C, mot −42 °C for propan, −60 °C for H<sub>2</sub>S og −161 °C for metan.</p></div></details>
+      <div class="ansrow"><label for="sc-e2-3b">Mine poeng:</label><input class="score-in" id="sc-e2-3b" data-score="e2-3b" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+    <div class="ex e2-mc" data-id="e2-3c" data-wp="wp7" data-answer="C">
+      <div class="ex-head"><span class="ex-num">3c</span><span class="pts">10 poeng</span></div>
+      <p class="q">2 mol propan, C<sub>3</sub>H<sub>8</sub>, brenner fullstendig. Hvor mange mol O<sub>2</sub> går med?</p>
+      <div class="e2-opts">
+        <label><input type="radio" name="e2-3c" value="A"> A: 5 mol</label>
+        <label><input type="radio" name="e2-3c" value="B"> B: 7 mol</label>
+        <label><input type="radio" name="e2-3c" value="C"> C: 10 mol</label>
+        <label><input type="radio" name="e2-3c" value="D"> D: 13 mol</label>
+      </div>
+      <details class="sol"><summary>Fasit</summary><div><p><b>C.</b> C<sub>3</sub>H<sub>8</sub> + 5 O<sub>2</sub> → 3 CO<sub>2</sub> + 4 H<sub>2</sub>O. 2 mol propan trenger 2 · 5 = 10 mol O<sub>2</sub>.</p></div></details>
+      <div class="ansrow"><label for="sc-e2-3c">Mine poeng:</label><input class="score-in" id="sc-e2-3c" data-score="e2-3c" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+    <div class="ex e2-mc" data-id="e2-3d" data-wp="wp10" data-answer="B">
+      <div class="ex-head"><span class="ex-num">3d</span><span class="pts">10 poeng</span></div>
+      <p class="q">N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g) er i likevekt. Hva skjer når trykket økes?</p>
+      <div class="e2-opts">
+        <label><input type="radio" name="e2-3d" value="A"> A: Likevekten forskyves mot venstre</label>
+        <label><input type="radio" name="e2-3d" value="B"> B: Likevekten forskyves mot høyre, og det dannes mer NH<sub>3</sub></label>
+        <label><input type="radio" name="e2-3d" value="C"> C: Ingenting, trykk påvirker ikke likevekter</label>
+        <label><input type="radio" name="e2-3d" value="D"> D: Reaksjonen stopper</label>
+      </div>
+      <details class="sol"><summary>Fasit</summary><div><p><b>B.</b> Le Chatelier: økt trykk motvirkes ved å gå mot siden med færrest gassmolekyler. Venstre side har 4, høyre side har 2.</p></div></details>
+      <div class="ansrow"><label for="sc-e2-3d">Mine poeng:</label><input class="score-in" id="sc-e2-3d" data-score="e2-3d" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+    <div class="ex e2-mc" data-id="e2-3e" data-wp="wp12" data-answer="C">
+      <div class="ex-head"><span class="ex-num">3e</span><span class="pts">10 poeng</span></div>
+      <p class="q">Hva er riktig om en offeranode av sink på et stålskrog?</p>
+      <div class="e2-opts">
+        <label><input type="radio" name="e2-3e" value="A"> A: Sinken blir katode og tar imot elektroner fra stålet</label>
+        <label><input type="radio" name="e2-3e" value="B"> B: Sinken reduseres og blir tykkere med tiden</label>
+        <label><input type="radio" name="e2-3e" value="C"> C: Sinken oksideres fordi den gir lettere fra seg elektroner enn jern</label>
+        <label><input type="radio" name="e2-3e" value="D"> D: Anoden virker best når den males sammen med resten av skroget</label>
+      </div>
+      <details class="sol"><summary>Fasit</summary><div><p><b>C.</b> Sink står lenger ned i spenningsrekken (vedlegg 2) enn jern og oksideres i stedet for stålet. Stålet blir katode. En overmalt anode virker ikke.</p></div></details>
+      <div class="ansrow"><label for="sc-e2-3e">Mine poeng:</label><input class="score-in" id="sc-e2-3e" data-score="e2-3e" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+    <div class="donebar"><button type="button" class="btn primary" id="e2-mc-check">Rett flervalget</button><p class="fb" id="e2-mc-fb" role="status"></p></div>
+  </div>
+
+  <!-- ---------------- OPPGAVE 4 ---------------- -->
+  <div class="gp-task">
+    <h2>Oppgave 4 · Aluminiumsskrog og bronsepropell</h2>
+    <p class="gp-intro">En patruljebåt har skrog av aluminium (Al) og propell av bronse, en kobberlegering (Cu). Propellen er montert slik at de to metallene har elektrisk kontakt, og båten ligger i sjøvann. Bruk spenningsrekken i vedlegg 2.</p>
+    <div class="ex" data-id="e2-4a" data-wp="wp12">
+      <div class="ex-head"><span class="ex-num">4a</span><span class="pts">10 poeng</span></div>
+      <p class="q">Hvilket metall vil korrodere? Hvilken del blir anode, og hvilken blir katode? Sjøvannet inneholder nesten ingen Cu<sup>2+</sup>-ioner. Hvilket stoff blir da redusert ved katoden?</p>
+      <div class="open-ex" data-points="10"><textarea id="ta-e2-4a" placeholder="Skriv svaret ditt her …"></textarea></div>
+      <details class="sol"><summary>Løsningsforslag</summary><div>
+        <p>Aluminium står mye lenger ned i spenningsrekken enn kobber og gir lettere fra seg elektroner. <b>Aluminiumsskroget oksideres og korroderer.</b> Det blir <b>anode</b>.</p>
+        <p>Bronsepropellen blir <b>katode</b>. Den korroderer ikke, men leder elektronene videre.</p>
+        <p>Siden det nesten ikke finnes Cu<sup>2+</sup> i sjøvannet, er det <b>oksygen løst i sjøvannet</b> som tar imot elektronene ved katoden. I nøytralt vann blir det til OH<sup>−</sup>.</p>
+      </div></details>
+      <details class="sol"><summary>Sensor ser etter</summary><div><ul><li>Al korroderer, begrunnet med spenningsrekken (4 p).</li><li>Riktig anode og katode (3 p).</li><li>O<sub>2</sub> i sjøvannet reduseres, ikke kobber (3 p).</li></ul></div></details>
+      <div class="ansrow"><label for="sc-e2-4a">Mine poeng:</label><input class="score-in" id="sc-e2-4a" data-score="e2-4a" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+    <div class="ex" data-id="e2-4b" data-wp="wp12">
+      <div class="ex-head"><span class="ex-num">4b</span><span class="pts">10 poeng</span></div>
+      <p class="q">Skriv de to halvreaksjonene, og balanser totalreaksjonen.</p>
+      <div class="open-ex" data-points="10"><textarea id="ta-e2-4b" placeholder="Oksidasjon … Reduksjon … Totalt …"></textarea></div>
+      <details class="sol"><summary>Løsningsforslag</summary><div>
+        <p class="mono">Oksidasjon (anode):  Al → Al³⁺ + 3e⁻          (· 4)<br>Reduksjon (katode):  O₂ + 2H₂O + 4e⁻ → 4OH⁻   (· 3)<br>Totalt:              4Al + 3O₂ + 6H₂O → 4Al³⁺ + 12OH⁻</p>
+        <p>Det avgis 3 og tas opp 4 elektroner, så minste felles multiplum er 12. Sjekk: 4 Al, 12 O og 12 H på hver side, og ladningen er 0 på begge sider (4 · (+3) + 12 · (−1) = 0). Ionene felles videre ut som Al(OH)<sub>3</sub>.</p>
+      </div></details>
+      <details class="sol"><summary>Sensor ser etter</summary><div><ul><li>Riktig oksidasjon (3 p).</li><li>Riktig reduksjon av O<sub>2</sub> i nøytral løsning (3 p).</li><li>Elektronene balansert til 12, og riktig totalreaksjon (4 p).</li></ul></div></details>
+      <div class="ansrow"><label for="sc-e2-4b">Mine poeng:</label><input class="score-in" id="sc-e2-4b" data-score="e2-4b" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+    <div class="ex" data-id="e2-4c" data-wp="wp12">
+      <div class="ex-head"><span class="ex-num">4c</span><span class="pts">10 poeng</span></div>
+      <p class="q">Foreslå to tiltak som reduserer korrosjonen på skroget, og forklar kjemien bak hvert av dem.</p>
+      <div class="open-ex" data-points="10"><textarea id="ta-e2-4c" placeholder="Skriv svaret ditt her …"></textarea></div>
+      <details class="sol"><summary>Løsningsforslag</summary><div>
+        <p>Alle disse gir poeng når kjemien er forklart:</p>
+        <ul>
+          <li><b>Elektrisk isolasjon</b> mellom propell og skrog, for eksempel med isolerende foring. Uten elektrisk kontakt kan ikke elektronene gå fra aluminium til bronse, og den galvaniske cellen brytes.</li>
+          <li><b>Offeranode</b> av et metall som står lenger ned enn aluminium i spenningsrekken, som magnesium. Den oksideres i stedet for skroget, og skroget blir katode.</li>
+          <li><b>Maling og belegg</b> som stenger sjøvann og oksygen ute. Uten elektrolytt og oksygen stopper reduksjonen ved katoden.</li>
+          <li><b>Skylle med ferskvann</b> når båten tas opp. Ferskvann har færre ioner og leder strøm dårligere enn sjøvann.</li>
+        </ul>
+      </div></details>
+      <details class="sol"><summary>Sensor ser etter</summary><div><ul><li>To relevante tiltak (2 · 2 p).</li><li>Riktig kjemisk forklaring for hvert (2 · 3 p). Offeranode av sink gir ikke full uttelling, fordi sink står over aluminium i denne spenningsrekken.</li></ul></div></details>
+      <div class="ansrow"><label for="sc-e2-4c">Mine poeng:</label><input class="score-in" id="sc-e2-4c" data-score="e2-4c" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+    <div class="ex" data-id="e2-4d" data-wp="wp7">
+      <div class="ex-head"><span class="ex-num">4d</span><span class="pts">10 poeng</span></div>
+      <p class="q">I løpet av en periode går 0,50 mol elektroner fra skroget til propellen. Hvor mange gram aluminium har da korrodert bort?</p>
+      <div class="open-ex" data-points="10"><textarea id="ta-e2-4d" placeholder="Vis utregningen …"></textarea></div>
+      <details class="sol"><summary>Løsningsforslag</summary><div>
+        <p>Hvert Al-atom gir fra seg 3 elektroner: Al → Al<sup>3+</sup> + 3e<sup>−</sup>.</p>
+        <p>n(Al) = 0,50 mol / 3 = 0,167 mol. m = n · M = 0,167 mol · 26,98 g/mol = <b>4,5 g aluminium</b>.</p>
+      </div></details>
+      <details class="sol"><summary>Sensor ser etter</summary><div><ul><li>Forholdet 3 elektroner per Al-atom (5 p).</li><li>Riktig masse med enhet (5 p).</li></ul></div></details>
+      <div class="ansrow"><label for="sc-e2-4d">Mine poeng:</label><input class="score-in" id="sc-e2-4d" data-score="e2-4d" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+  </div>
+
+  <!-- ---------------- OPPGAVE 5 ---------------- -->
+  <div class="gp-task">
+    <h2>Oppgave 5 · Avfettingsmiddel i verkstedet</h2>
+    <p class="gp-intro">I vedlegg 3 er et utdrag av sikkerhetsdatabladet til avfettingsmiddelet «Marin Avfetter 40», som brukes på maskindeler i verkstedet om bord. Produktet består i hovedsak av propan-2-on (aceton) og xylen.</p>
+    <div class="ex" data-id="e2-5a" data-wp="wp13">
+      <div class="ex-head"><span class="ex-num">5a</span><span class="pts">10 poeng</span></div>
+      <p class="q">Beskriv farene som produktet kan utgjøre ifølge farepiktogrammene, og knytt hvert piktogram til minst én av faresetningene (H-setningene).</p>
+      <div class="open-ex" data-points="10"><textarea id="ta-e2-5a" placeholder="Ett punkt per piktogram …"></textarea></div>
+      <details class="sol"><summary>Løsningsforslag</summary><div>
+        <p><b>Flamme (GHS02), brannfarlig:</b> H225, svært brannfarlig væske og damp. Flammepunktet er −18 °C.</p>
+        <p><b>Utropstegn (GHS07), helsefare:</b> H319, alvorlig øyeirritasjon, og H336, døsighet eller svimmelhet ved innånding av damp.</p>
+        <p><b>Helsefare (GHS08), alvorlig eller kronisk:</b> H304, kan være dødelig ved svelging hvis væsken kommer ned i luftveiene, og H373, organskader ved langvarig eller gjentatt eksponering.</p>
+      </div></details>
+      <details class="sol"><summary>Sensor ser etter</summary><div><ul><li>Tre riktig tolkede piktogrammer (6 p).</li><li>Riktig kobling til H-setninger (4 p).</li></ul></div></details>
+      <div class="ansrow"><label for="sc-e2-5a">Mine poeng:</label><input class="score-in" id="sc-e2-5a" data-score="e2-5a" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+    <div class="ex" data-id="e2-5b" data-wp="wp10">
+      <div class="ex-head"><span class="ex-num">5b</span><span class="pts">10 poeng</span></div>
+      <p class="q">Kan produktet oppbevares om bord på et fartøy i marinen? Begrunn svaret med flammepunktet, og beskriv det viktigste man må passe på ved bruk i maskinrommet. Bruk opplysningen om dampens tetthet i svaret.</p>
+      <div class="open-ex" data-points="10"><textarea id="ta-e2-5b" placeholder="Skriv svaret ditt her …"></textarea></div>
+      <details class="sol"><summary>Løsningsforslag</summary><div>
+        <p>Flammepunktet er −18 °C, langt under 60 °C. Produktet regnes derfor som brannfarlig om bord. Det avgir brennbar damp ved alle temperaturer man har om bord, og en gnist kan tenne den. Det kan bare oppbevares i små mengder, i godkjent brannskap eller i stativ på dekk, slik som bensin, og ikke fritt i maskinrommet.</p>
+        <p>Ved bruk: god ventilasjon, ingen tennkilder (sveising, gnistdannende verktøy, varme flater), jording ved omtapping, vernebriller og hansker, og lukket beholder når den ikke brukes. Damp er tyngre enn luft og samler seg lavt, for eksempel i bilge og kummer. Der kan den danne en eksplosiv blanding og fortrenge luft.</p>
+      </div></details>
+      <details class="sol"><summary>Sensor ser etter</summary><div><ul><li>Flammepunkt under 60 °C, altså brannfarlig, med riktig konklusjon om oppbevaring (4 p).</li><li>Relevante forholdsregler (3 p).</li><li>Damp tyngre enn luft, samler seg lavt (3 p).</li></ul></div></details>
+      <div class="ansrow"><label for="sc-e2-5b">Mine poeng:</label><input class="score-in" id="sc-e2-5b" data-score="e2-5b" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+    <div class="ex" data-id="e2-5c" data-wp="wp5">
+      <div class="ex-head"><span class="ex-num">5c</span><span class="pts">10 poeng</span></div>
+      <p class="q">Propan-2-on og xylen er to forskjellige typer organiske stoffer. Hvilke typer er de, og hvordan kjenner du dem igjen? Forklar også hvorfor produktet er godt egnet til å løse opp olje og fett.</p>
+      <div class="open-ex" data-points="10"><textarea id="ta-e2-5c" placeholder="Skriv svaret ditt her …"></textarea></div>
+      <details class="sol"><summary>Løsningsforslag</summary><div>
+        <p><b>Propan-2-on (aceton)</b> er et <b>keton</b>. Det har en karbonylgruppe, C=O, der karbonatomet sitter inni kjeden, bundet til to andre C-atomer. Endelsen -on og tallet 2 viser at C=O sitter på karbonatom nummer 2 av tre.</p>
+        <p><b>Xylen</b> er et <b>aromatisk hydrokarbon</b>: en benzenring med to CH<sub>3</sub>-grupper.</p>
+        <p>Olje og fett er upolare. Xylen er upolart, og aceton har en stor upolar del. Likt løser likt, så stoffene blander seg med fettet og løser det opp.</p>
+      </div></details>
+      <details class="sol"><summary>Sensor ser etter</summary><div><ul><li>Keton, med karbonylgruppe inni kjeden (4 p).</li><li>Aromat, med benzenring (3 p).</li><li>Likt løser likt for olje og fett (3 p).</li></ul></div></details>
+      <div class="ansrow"><label for="sc-e2-5c">Mine poeng:</label><input class="score-in" id="sc-e2-5c" data-score="e2-5c" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+    <div class="ex" data-id="e2-5d" data-wp="wp7">
+      <div class="ex-head"><span class="ex-num">5d</span><span class="pts">10 poeng</span></div>
+      <p class="q">Grenseverdien for aceton er 295 mg/m<sup>3</sup> (gjennomsnitt over 8 timer). Verkstedet er et lukket rom på 40 m<sup>3</sup>. Hvor mange gram aceton må fordampe før konsentrasjonen når grenseverdien, og hvor mange mol er det? Aceton har formelen C<sub>3</sub>H<sub>6</sub>O.</p>
+      <div class="open-ex" data-points="10"><textarea id="ta-e2-5d" placeholder="Vis utregningen …"></textarea></div>
+      <details class="sol"><summary>Løsningsforslag</summary><div>
+        <p>Masse: 295 mg/m<sup>3</sup> · 40 m<sup>3</sup> = 11 800 mg = <b>11,8 g</b>.</p>
+        <p>M(C<sub>3</sub>H<sub>6</sub>O) = 3 · 12,01 + 6 · 1,008 + 16,00 = 58,08 g/mol.</p>
+        <p>n = m / M = 11,8 g / 58,08 g/mol = <b>0,203 mol</b>.</p>
+        <p>Det er bare et par spiseskjeer væske. Derfor er ventilasjon viktig, selv ved små mengder.</p>
+      </div></details>
+      <details class="sol"><summary>Sensor ser etter</summary><div><ul><li>Riktig masse, med mg omgjort til g (4 p).</li><li>Riktig molar masse (3 p).</li><li>Riktig stoffmengde (3 p).</li></ul></div></details>
+      <div class="ansrow"><label for="sc-e2-5d">Mine poeng:</label><input class="score-in" id="sc-e2-5d" data-score="e2-5d" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+    <div class="ex" data-id="e2-5e" data-wp="wp9">
+      <div class="ex-head"><span class="ex-num">5e</span><span class="pts">10 poeng</span></div>
+      <p class="q">Hvilket volum ville aceton-dampen fra 5d hatt som ren gass ved 20 °C og 101 325 Pa? Hvor stor andel av luftvolumet i verkstedet er det, i ppm? Sammenlign med at grenseverdien også er oppgitt som 125 ppm.</p>
+      <div class="open-ex" data-points="10"><textarea id="ta-e2-5e" placeholder="Vis utregningen …"></textarea></div>
+      <details class="sol"><summary>Løsningsforslag</summary><div>
+        <p>T = 20 + 273,15 = 293,15 K. Med Pa og m<sup>3</sup> er R = 8,314 J/(mol·K).</p>
+        <p>V = nRT / p = 0,203 mol · 8,314 · 293,15 K / 101 325 Pa = 4,89 · 10<sup>−3</sup> m<sup>3</sup> = <b>4,9 L</b>.</p>
+        <p>Andel: 4,89 L / 40 000 L = 1,22 · 10<sup>−4</sup> = <b>122 ppm</b>.</p>
+        <p>Det stemmer godt med 125 ppm. Den lille forskjellen kommer av at grenseverdien er regnet om ved en litt annen temperatur, og av avrunding.</p>
+      </div></details>
+      <details class="sol"><summary>Sensor ser etter</summary><div><ul><li>Kelvin og riktig R (2 p).</li><li>Riktig volum (4 p).</li><li>Riktig ppm og fornuftig sammenligning (4 p).</li></ul></div></details>
+      <div class="ansrow"><label for="sc-e2-5e">Mine poeng:</label><input class="score-in" id="sc-e2-5e" data-score="e2-5e" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+    <div class="ex" data-id="e2-5f" data-wp="wp13">
+      <div class="ex-head"><span class="ex-num">5f</span><span class="pts">10 poeng</span></div>
+      <p class="q">Databladet oppgir «LD<sub>50</sub> oral, rotte» for begge hovedstoffene. Hva betyr dette, og hvilket av de to stoffene er mest akutt giftig ved svelging? Hvor stor mengde xylen tilsvarer LD<sub>50</sub> for en person på 80 kg, og hvorfor er et slikt tall usikkert for mennesker?</p>
+      <div class="open-ex" data-points="10"><textarea id="ta-e2-5f" placeholder="Skriv svaret ditt her …"></textarea></div>
+      <details class="sol"><summary>Løsningsforslag</summary><div>
+        <p>LD<sub>50</sub> er dosen som dreper 50 % av forsøksdyrene, her rotter som har fått stoffet gjennom munnen. Den oppgis i mg per kg kroppsvekt.</p>
+        <p>Lav LD<sub>50</sub> betyr giftig. <b>Xylen</b> (3500 mg/kg) er mer akutt giftig ved svelging enn aceton (5800 mg/kg).</p>
+        <p>For 80 kg: 3500 mg/kg · 80 kg = 280 000 mg = <b>280 g</b>.</p>
+        <p>Tallet er usikkert fordi det er målt på rotter, og arter reagerer ulikt. Det sier heller ingenting om skader ved lavere doser, langvarig eksponering, innånding eller aspirasjon. For xylen er nettopp aspirasjon (H304) farlig ved mye mindre mengder.</p>
+      </div></details>
+      <details class="sol"><summary>Sensor ser etter</summary><div><ul><li>Riktig forklaring av LD<sub>50</sub>, art og eksponeringsvei (3 p).</li><li>Xylen mest giftig, fordi lavest LD<sub>50</sub> (2 p).</li><li>Riktig utregning (3 p).</li><li>Minst én god grunn til usikkerheten (2 p).</li></ul></div></details>
+      <div class="ansrow"><label for="sc-e2-5f">Mine poeng:</label><input class="score-in" id="sc-e2-5f" data-score="e2-5f" inputmode="numeric" autocomplete="off"><span class="unit">/ 10</span></div>
+    </div>
+  </div>
+
+  <!-- ---------------- RESULTAT ---------------- -->
+  <div class="checklist" id="e2-result">
+    <h2 class="label">Resultat</h2>
+    <p id="e2-summary">Gi deg selv poeng på deloppgavene, så vises resultatet her.</p>
+    <div id="e2-weak" class="prose"></div>
+    <div class="donebar"><button type="button" class="btn" id="e2-clear">Tøm svar og poeng</button></div>
+  </div>
+
+  <!-- ---------------- VEDLEGG ---------------- -->
+  <div class="gp-task">
+    <h2>Vedlegg 1 · Formelark</h2>
+    <div class="tablewrap"><table class="tbl">
+      <thead><tr><th>Navn</th><th>Formel</th><th>Enheter og kommentarer</th></tr></thead>
+      <tbody>
+        <tr><td>Elektroner i skall</td><td class="mono">2n²</td><td>n = 1, 2, 3 …</td></tr>
+        <tr><td>Energiforskjell mellom skall</td><td class="mono">ΔE = Eₘ − Eₙ</td><td>J eller eV</td></tr>
+        <tr><td>Ideell gasslov</td><td class="mono">pV = nRT</td><td>Pa, m³, mol, K</td></tr>
+        <tr><td>Celsius til kelvin</td><td class="mono">T(K) = T(°C) + 273,15</td><td></td></tr>
+        <tr><td>Stoffmengde</td><td class="mono">n = m / M</td><td>mol, g, g/mol</td></tr>
+        <tr><td>Konsentrasjon</td><td class="mono">c = n / V</td><td>mol/L, mol, L</td></tr>
+        <tr><td>Elektronegativitetsforskjell</td><td class="mono">største − minste</td><td>under 0,5 kovalent · 0,5–1,7 polar kovalent · over 1,7 ionisk</td></tr>
+        <tr><td>pH og pOH</td><td class="mono">pH = −log[H₃O⁺] · pOH = −log[OH⁻] · pH + pOH = 14</td><td>konsentrasjon i mol/L</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tablewrap"><table class="tbl">
+      <thead><tr><th>Konstant</th><th>Verdi</th><th>Konstant</th><th>Verdi</th></tr></thead>
+      <tbody>
+        <tr><td>Protonmasse</td><td class="mono">1,67 · 10⁻²⁷ kg</td><td>Elementærladning</td><td class="mono">1,6 · 10⁻¹⁹ C</td></tr>
+        <tr><td>Elektronmasse</td><td class="mono">9,11 · 10⁻³¹ kg</td><td>Elektronvolt</td><td class="mono">1 eV = 1,6 · 10⁻¹⁹ J</td></tr>
+        <tr><td>Atommasseenheten</td><td class="mono">1,66 · 10⁻²⁷ kg</td><td>Gasskonstanten</td><td class="mono">R = 8,314 J/(mol·K)</td></tr>
+        <tr><td>Avogadros konstant</td><td class="mono">6,022 · 10²³ mol⁻¹</td><td></td><td></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Atommasser finner du i <button type="button" class="btn open-pt" style="padding:2px 10px;font-size:.9rem">Periodesystem</button>.</p>
+  </div>
+
+  <div class="gp-task">
+    <h2>Vedlegg 2 · Spenningsrekken</h2>
+    <p class="small">Stoffet lengst nede på lista gir fra seg elektroner og blir oksidert. Stoffet øverst tar imot elektroner og blir redusert.</p>
+    <div class="tablewrap"><table class="tbl" style="max-width:520px">
+      <thead><tr><th>Oksidert form</th><th></th><th>Redusert form</th></tr></thead>
+      <tbody class="mono">
+        <tr><td>F₂ + 2e⁻</td><td>⇆</td><td>2F⁻</td></tr>
+        <tr><td>Au³⁺ + 3e⁻</td><td>⇆</td><td>Au</td></tr>
+        <tr><td>Cl₂ + 2e⁻</td><td>⇆</td><td>2Cl⁻</td></tr>
+        <tr><td>O₂ + 4H⁺ + 4e⁻</td><td>⇆</td><td>2H₂O</td></tr>
+        <tr><td>Br₂ + 2e⁻</td><td>⇆</td><td>2Br⁻</td></tr>
+        <tr><td>Ag⁺ + e⁻</td><td>⇆</td><td>Ag</td></tr>
+        <tr><td>Fe³⁺ + e⁻</td><td>⇆</td><td>Fe²⁺</td></tr>
+        <tr><td>I₂ + 2e⁻</td><td>⇆</td><td>2I⁻</td></tr>
+        <tr><td>O₂ + 2H₂O + 4e⁻</td><td>⇆</td><td>4OH⁻</td></tr>
+        <tr><td>Cu²⁺ + 2e⁻</td><td>⇆</td><td>Cu</td></tr>
+        <tr><td>2H⁺ + 2e⁻</td><td>⇆</td><td>H₂</td></tr>
+        <tr><td>Pb²⁺ + 2e⁻</td><td>⇆</td><td>Pb</td></tr>
+        <tr><td>Sn²⁺ + 2e⁻</td><td>⇆</td><td>Sn</td></tr>
+        <tr><td>Ni²⁺ + 2e⁻</td><td>⇆</td><td>Ni</td></tr>
+        <tr><td>Fe²⁺ + 2e⁻</td><td>⇆</td><td>Fe</td></tr>
+        <tr><td>Zn²⁺ + 2e⁻</td><td>⇆</td><td>Zn</td></tr>
+        <tr><td>2H₂O + 2e⁻</td><td>⇆</td><td>H₂ + 2OH⁻</td></tr>
+        <tr><td>Al³⁺ + 3e⁻</td><td>⇆</td><td>Al</td></tr>
+        <tr><td>Mg²⁺ + 2e⁻</td><td>⇆</td><td>Mg</td></tr>
+        <tr><td>Na⁺ + e⁻</td><td>⇆</td><td>Na</td></tr>
+        <tr><td>Li⁺ + e⁻</td><td>⇆</td><td>Li</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="gp-task">
+    <h2>Vedlegg 3 · Utdrag av sikkerhetsdatablad</h2>
+    <p class="small"><b>Oppdiktet produkt laget for øving.</b> Navn, sammensetning og tall er tilpasset oppgaven og er ikke et ekte sikkerhetsdatablad.</p>
+    <div class="cheat">
+      <section>
+        <h3>Avsnitt 1 · Identifikasjon</h3>
+        <ul><li>Produktnavn: Marin Avfetter 40</li><li>Bruk: avfetting av maskindeler</li></ul>
+        <h3>Avsnitt 2 · Fareidentifikasjon</h3>
+        <div class="ghs-inline"><svg viewBox="0 0 100 100" role="img" aria-label="Farepiktogram: Brannfarlig"><polygon points="50,5 95,50 50,95 5,50" class="gd"/><path d="M50 20C57 31 64 37 63 51C62 61 56 67 50 67C43 67 37 61 37 53C37 45 43 42 44 34C47 39 48 42 48 46C51 39 52 31 50 20Z" class="gk"/><rect x="33" y="71" width="34" height="4" class="gk"/></svg><svg viewBox="0 0 100 100" role="img" aria-label="Farepiktogram: Helsefare"><polygon points="50,5 95,50 50,95 5,50" class="gd"/><rect x="45.5" y="24" width="9" height="34" rx="3" class="gk"/><circle cx="50" cy="68" r="5.5" class="gk"/></svg><svg viewBox="0 0 100 100" role="img" aria-label="Farepiktogram: Kronisk helsefare"><polygon points="50,5 95,50 50,95 5,50" class="gd"/><circle cx="50" cy="28" r="7.5" class="gk"/><path d="M29 78C29 55 38 41 50 41C62 41 71 55 71 78Z" class="gk"/><polygon points="50.0,50.0 51.6,56.1 57.1,52.9 53.9,58.4 60.0,60.0 53.9,61.6 57.1,67.1 51.6,63.9 50.0,70.0 48.4,63.9 42.9,67.1 46.1,61.6 40.0,60.0 46.1,58.4 42.9,52.9 48.4,56.1" class="gw"/></svg></div>
+        <ul>
+          <li>Signalord: Fare</li>
+          <li>H225: Svært brannfarlig væske og damp.</li>
+          <li>H304: Kan være dødelig ved svelging om det kommer ned i luftveiene.</li>
+          <li>H319: Gir alvorlig øyeirritasjon.</li>
+          <li>H336: Kan forårsake døsighet eller svimmelhet.</li>
+          <li>H373: Kan forårsake organskader ved langvarig eller gjentatt eksponering.</li>
+          <li>P210: Holdes borte fra varme, gnister, åpen flamme og andre antennelseskilder.</li>
+          <li>P280: Bruk vernehansker og vernebriller.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Avsnitt 3 · Sammensetning</h3>
+        <div class="tablewrap"><table class="tbl">
+          <thead><tr><th>Bestanddel</th><th>Andel</th></tr></thead>
+          <tbody><tr><td>propan-2-on (aceton)</td><td>50–70 %</td></tr><tr><td>xylen</td><td>20–30 %</td></tr><tr><td>etylacetat</td><td>≤ 10 %</td></tr></tbody>
+        </table></div>
+        <h3>Avsnitt 7 · Håndtering og lagring</h3>
+        <ul>
+          <li>Damp er tyngre enn luft og kan spre seg langs gulvet. Damp kan danne eksplosive blandinger med luft.</li>
+          <li>Bruk jording ved omtapping. Ikke bruk gnistdannende verktøy.</li>
+          <li>Oppbevares kjølig, godt ventilert og adskilt fra oksiderende stoffer.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Avsnitt 8 · Grenseverdier</h3>
+        <ul>
+          <li>Aceton: 125 ppm, 295 mg/m³ (8 timer)</li>
+          <li>Xylen: 25 ppm, 108 mg/m³ (8 timer)</li>
+        </ul>
+        <h3>Avsnitt 9 · Fysiske og kjemiske egenskaper</h3>
+        <ul>
+          <li>Flammepunkt: −18 °C (lukket kopp)</li>
+          <li>Selvantennelsestemperatur: 465 °C</li>
+          <li>Eksplosjonsgrenser: nedre 1,0 %, øvre 12,8 %</li>
+          <li>Tetthet: 0,82 g/cm³</li>
+          <li>Løselighet i vann: delvis</li>
+        </ul>
+        <h3>Avsnitt 11 · Giftighet</h3>
+        <ul>
+          <li>Aceton: LD<sub>50</sub> oral, rotte: 5800 mg/kg</li>
+          <li>Xylen: LD<sub>50</sub> oral, rotte: 3500 mg/kg</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= PUGG-KORT ======================= -->
 <section class="view" id="puggkort" hidden>
   <header class="mod-head">
@@ -4085,7 +4553,7 @@ let saveT = null;
 function save(){ clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }, 250); }
 
 const MODS = []; for (let i = 0; i <= 13; i++) MODS.push("wp" + i);
-const VIEWS = ["start"].concat(MODS, ["generalprove", "puggkort", "farequiz", "jukselapp"]);
+const VIEWS = ["start"].concat(MODS, ["generalprove", "proveeksamen", "puggkort", "farequiz", "jukselapp"]);
 const TITLES = {};
 $$("#rail-list a[data-wp]").forEach(a => { const sp = a.querySelectorAll("span"); TITLES[a.dataset.wp] = sp[sp.length - 1].textContent; });
 
@@ -4564,7 +5032,7 @@ function gpInit(){
       const v = parseInt(inp.value, 10);
       if (isNaN(v)) delete state.scores[k];
       else { const c = Math.max(0, Math.min(10, v)); state.scores[k] = c; if (String(c) !== inp.value.trim()) inp.value = c; }
-      save(); gpUpdate();
+      save(); gpUpdate(); e2Update();
     });
   });
   const jump = $("#gp-jump"); if (jump) jump.addEventListener("click", () => $("#gp-result").scrollIntoView({behavior: "smooth"}));
@@ -4573,8 +5041,8 @@ function gpInit(){
     if (!armed) { armed = true; clr.textContent = "Trykk igjen for å tømme alt"; armT = setTimeout(() => { armed = false; clr.textContent = "Tøm svar og poeng"; }, 4000); return; }
     clearTimeout(armT); armed = false; clr.textContent = "Tøm svar og poeng";
     $$("#generalprove textarea").forEach(t => { t.value = ""; delete state.drafts[t.id]; });
-    $$(".score-in").forEach(i => { i.value = ""; });
-    state.scores = {}; save(); gpUpdate();
+    $$("#generalprove .score-in").forEach(i => { i.value = ""; });
+    Object.keys(state.scores).filter(k => k.startsWith("gp-")).forEach(k => { delete state.scores[k]; }); save(); gpUpdate();
   });
   gpUpdate();
 }
@@ -4591,6 +5059,62 @@ function gpUpdate(){
   if (weak.length) {
     wk.append(el("p", null, "Under 8 poeng. Repeter disse veipunktene:"));
     const ul = el("ul");
+    weak.forEach(ex => { const w = ex.dataset.wp; const li = el("li"); const a = el("a", null, ex.querySelector(".ex-num").textContent + ": " + w.toUpperCase() + " " + (TITLES[w] || "")); a.href = "#" + w; li.append(a); ul.append(li); });
+    wk.append(ul);
+  }
+}
+
+/* ---------- prøveeksamen 2 ---------- */
+function e2Init(){
+  const sec = $("#proveeksamen"); if (!sec) return;
+  $$(".e2-mc", sec).forEach(ex => {
+    const k = "mc-" + ex.dataset.id;
+    if (state.drafts[k]) { const r = $('input[value="' + state.drafts[k] + '"]', ex); if (r) r.checked = true; }
+    $$("input[type=radio]", ex).forEach(r => r.addEventListener("change", () => { state.drafts[k] = r.value; save(); }));
+  });
+  $("#e2-mc-check").addEventListener("click", () => {
+    let right = 0, answered = 0;
+    $$(".e2-mc", sec).forEach(ex => {
+      const ans = ex.dataset.answer, chosen = $("input[type=radio]:checked", ex);
+      $$(".e2-opts label", ex).forEach(l => l.classList.remove("right", "wrong"));
+      if (!chosen) return;
+      answered++;
+      const ok = chosen.value === ans; if (ok) right++;
+      chosen.closest("label").classList.add(ok ? "right" : "wrong");
+      if (!ok) { const r = $('input[value="' + ans + '"]', ex); if (r) r.closest("label").classList.add("right"); }
+      const sc = $(".score-in", ex); sc.value = ok ? 10 : 0; state.scores[ex.dataset.id] = ok ? 10 : 0;
+    });
+    save(); e2Update();
+    setFb($("#e2-mc-fb"), answered ? (right === answered ? "ok" : "mid") : "no", answered ? right + " av " + answered + " riktige. Poengene er fylt inn." : "Velg et svar på minst ett spørsmål først.");
+  });
+  const clr = $("#e2-clear"); let armed = false, armT = null;
+  clr.addEventListener("click", () => {
+    if (!armed) { armed = true; clr.textContent = "Trykk igjen for å tømme alt"; armT = setTimeout(() => { armed = false; clr.textContent = "Tøm svar og poeng"; }, 4000); return; }
+    clearTimeout(armT); armed = false; clr.textContent = "Tøm svar og poeng";
+    $$("textarea", sec).forEach(t => { t.value = ""; delete state.drafts[t.id]; });
+    $$("input[type=radio]", sec).forEach(r => { r.checked = false; });
+    $$(".e2-opts label", sec).forEach(l => l.classList.remove("right", "wrong"));
+    Object.keys(state.drafts).filter(k => k.startsWith("mc-e2-")).forEach(k => { delete state.drafts[k]; });
+    $$(".score-in", sec).forEach(i => { i.value = ""; });
+    Object.keys(state.scores).filter(k => k.startsWith("e2-")).forEach(k => { delete state.scores[k]; });
+    $("#e2-mc-fb").textContent = "";
+    save(); e2Update();
+  });
+  e2Update();
+}
+function e2Update(){
+  const sec = $("#proveeksamen"); if (!sec) return;
+  const items = $$(".ex[data-id]", sec), max = items.length * 10;
+  let total = 0, n = 0; const weak = [];
+  items.forEach(ex => { const v = state.scores[ex.dataset.id]; if (v != null) { total += v; n++; if (v < 8) weak.push(ex); } });
+  const sum = $("#e2-summary"), wk = $("#e2-weak"); wk.textContent = "";
+  if (!n) { sum.textContent = "Gi deg selv poeng på deloppgavene, så vises resultatet her. Hele prøven gir " + max + " poeng."; return; }
+  const pct = Math.round(total / (n * 10) * 100);
+  sum.textContent = "Du har " + total + " av " + (n * 10) + " mulige poeng på de " + n + " av " + items.length + " deloppgavene du har rettet (" + pct + " %). " +
+    (pct >= 90 ? "Svært bra. Dette er et vanskelig sett." : pct >= 75 ? "Godt jobbet. Rett opp de svake punktene under." : "Gå tilbake til veipunktene under, og prøv igjen om noen dager.");
+  if (weak.length) {
+    wk.append(el("p", null, "Under 8 poeng. Repeter disse veipunktene:"));
+    const ul = el("ul"), seen = {};
     weak.forEach(ex => { const w = ex.dataset.wp; const li = el("li"); const a = el("a", null, ex.querySelector(".ex-num").textContent + ": " + w.toUpperCase() + " " + (TITLES[w] || "")); a.href = "#" + w; li.append(a); ul.append(li); });
     wk.append(ul);
   }
@@ -4615,6 +5139,7 @@ balInit();
 srInit();
 ptInitHandlers();
 gpInit();
+e2Init();
 show(decodeURIComponent(location.hash.slice(1)));
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
